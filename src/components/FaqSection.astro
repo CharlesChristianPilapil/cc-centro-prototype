@@ -1,0 +1,29 @@
+---
+import Section from "@layouts/Section.astro";
+import AccordionItems from "@components/AccordionItems";
+
+interface Item {
+    value: string;
+    label: string;
+    description: string;
+}
+
+interface Props {
+    accordionList: Item[];
+}
+
+const { accordionList } = Astro.props;
+---
+
+<Section
+    icon="mdi:help-circle-outline"
+    tagline="FAQs"
+    title="Answers"
+    subtitle="Got questions? We’ve got answers."
+>
+    <AccordionItems 
+        slot="content" 
+        client:load 
+        accordionList={accordionList} 
+    />
+</Section>

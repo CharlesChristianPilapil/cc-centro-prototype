@@ -1,0 +1,41 @@
+---
+import Section from "@/layouts/Section.astro";
+import SplitContent from "@/components/SplitContent.astro";
+import billing from "@images/billing.svg";
+import e2e_compliant from "@images/e2e-compliant.svg";
+import local_sync from "@images/local-sync.svg";
+
+const data = [
+    {
+        title: "Automated Billing and Payment Tracking",
+        description: "Never miss a payment update or billing status with real-time alerts for every stage of your invoices.",
+        image: billing,
+    },
+    {
+        title: "End-to-End Compliance Made Simple",
+        description: "Manage permits, licenses, and certifications all in one place, with automated reminders so you stay ahead.",
+        image: e2e_compliant,
+    },
+    {
+        title: "Always Connected",
+        description: "Even in remote areas, update progress, upload photos, and track accomplishments—Centro syncs your data automatically.",
+        image: local_sync,
+    }
+];
+---
+
+<Section
+    sectionId="solutions"
+    icon="mdi:office-building-cog-outline"
+    tagline="Drive Project Success"
+    title="Efficient Project Oversight"
+    subtitle="Manage timelines, resources, and costs with ease."
+>
+    <div slot="content" class="overflow-x-hidden">
+        <div class="container-wrapper-xl">
+            {data.map((data) => (
+                <SplitContent {...data} />
+            ))}
+        </div>
+    </div>
+</Section>

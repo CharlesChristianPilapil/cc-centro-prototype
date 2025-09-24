@@ -1,0 +1,87 @@
+---
+interface Props {
+    navlist: { url: string; label: string }[];
+}
+
+const { navlist } = Astro.props;
+
+const contact = [
+    {
+        url: "",
+        label: "+00 (00) 0000 0000",
+    },
+    {
+        url: "",
+        label: "account@philcentro.ph",
+    }
+];
+
+const socials = [
+    {
+        url: "https://www.facebook.com/",
+        label: "Facebook",
+    },
+    {
+        url: "https://www.linkedin.com/",
+        label: "LinkedIn",
+    },
+    {
+        url: "https://www.instagram.com/",
+        label: "Instagram",
+    }
+]
+
+---
+
+<footer class="py-12 md:py-16 lg:py-20 space-y-8">
+    <div class="container-wrapper-xl grid gap-y-8 lg:grid-cols-[1fr_2fr]">
+        <div>
+            <a href="/" class="text-4xl font-bold font-mohave scroll-to-top">Centro</a>
+        </div>
+        <div class="grid gap-x-4 gap-y-8 md:grid-cols-3">
+            <div class="space-y-4">
+                <h2 class="font-semibold"> Navigate </h2>
+                <ul class="space-y-4">
+                    {navlist.map((nav) => (
+                        <li>
+                            <a href={nav.url} class="nav-link">{nav.label}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h2 class="font-semibold"> Info </h2>
+                <ul class="space-y-4">
+                    {contact.map((nav) => (
+                        <li>
+                            <a href={nav.url} class="pointer-events-none">{nav.label}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h2 class="font-semibold"> Socials </h2>
+                <ul class="space-y-4">
+                    {socials.map((nav) => (
+                        <li>
+                            <a href={nav.url} target="_blank">{nav.label}</a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container-wrapper-xl space-y-4">
+        <hr class="text-primary-dark/50" />
+        <p class="text-center"> 
+            All Rights Reserved. <br/>
+            Copyright © 2023  Philcentro Technologies, Inc.
+        </p>
+    </div>
+</footer>
+
+<style>
+    footer ul li a:hover {
+        color: var(--color-primary-blue);
+    }
+</style>

@@ -1,0 +1,60 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Navbar from "@components/Navbar.astro";
+import Footer from "@components/Footer.astro";
+import BookDemoForm from "@/components/Form/BookDemoForm.astro";
+import inquire from "@images/inquire.svg";
+import Image from "astro/components/Image.astro";
+
+const navlinks = [
+    {
+        url: "/",
+        label: "Public",
+    },
+    {
+        url: "/private/",
+        label: "Private",
+    },
+    {
+        url: "/book-a-demo/",
+        label: "Book a Demo",
+    },
+];
+
+const navlist = [
+    {
+        url: "/",
+        label: "Public",
+    },
+    {
+        url: "/private/",
+        label: "Private",
+    },
+]
+---
+
+<Layout title="Centro | Book a Demo">
+    <Navbar navlinks={navlinks} />
+    <main>
+        <div class="container-wrapper-xl grid gap-4 lg:grid-cols-2 py-14 lg:py-20">
+            <div class="space-y-4">
+                <h1 class="font-semibold text-xl md:text-2xl lg:text-3xl">Sign Up Now! — It’s Free!</h1>
+                <p>Experience our platform firsthand. Fill out the form and our team will get in touch to schedule your personalized demo.</p>
+                <div class="bg-gradient-to-bl from-primary-dark via-primary-dark/75 to-primary-dark/50 aspect-video p-5 rounded-md">
+                    <Image 
+                        src={inquire}
+                        alt="Image header for demo page"
+                    />
+                </div>
+            </div>
+            <div class="bg-white px-4 py-8 space-y-8 border border-primary-dark/10 shadow drop-shadow-lg rounded-md">
+                <div>
+                    <h2 class="font-semibold text-xl md:text-2xl lg:text-3xl">Demo Request Details</h2>
+                    <p>Please provide your contact information below</p>
+                </div>
+                <BookDemoForm />
+            </div>
+        </div>
+    </main>
+    <Footer navlist={navlist} />
+</Layout>

@@ -1,0 +1,41 @@
+---
+import Section from "@layouts/Section.astro";
+import compliant from "@images/compliant.svg";
+import real_time from "@images/real-time.svg";
+import offline_access from "@images/offline-access.svg";
+import SplitContent from "@components/SplitContent.astro";
+
+const data = [
+    {
+        title: "Fully Compliant with Government Standards",
+        description: "Ensure seamless adherence to Philippine procurement laws and agency regulations with built-in compliance automation.",
+        image: compliant
+    },
+    {
+        title: "Real-Time Insights and Actionable Alerts",
+        description: "Track financial performance, project milestones, and contractor compliance instantly with smart alerts and dashboards.",
+        image: real_time
+    },
+    {
+        title: "Offline Access",
+        description: "Keep projects moving anywhere—contractors can record progress and sync data even without internet connectivity.",
+        image: offline_access
+    }
+];
+---
+
+<Section
+    sectionId="solutions"
+    icon="mdi:chart-donut-variant"
+    tagline="Revolutionize Projects"
+    title="Ensure Transparency"
+    subtitle="Strengthen Governance."
+>
+    <div slot="content" class="overflow-x-hidden">
+        <div class="container-wrapper-xl">
+            {data.map((data) => (
+                <SplitContent {...data} />
+            ))}
+        </div>
+    </div>
+</Section>

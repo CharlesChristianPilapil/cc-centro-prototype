@@ -1,0 +1,101 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Navbar from '@components/Navbar.astro';
+import HeroSection from '@components/HeroSection.astro';
+import heroimg from "@images/public-hero.svg";
+import HomeSolutions from "@components/Pages/HomePage/HomeSolutions.astro";
+import HomeHowItWorks from '@components/Pages/HomePage/HomeHowItWorks.astro';
+import HomeOtherFeatures from '@components/Pages/HomePage/HomeOtherFeatures.astro';
+import Footer from '@components/Footer.astro';
+import FaqSection from '@components/FaqSection.astro';
+
+const navlinks = [
+    {
+        url: "/",
+        label: "Public",
+    },
+    {
+        url: "/private/",
+        label: "Private",
+    },
+    {
+        url: "#solutions",
+        label: "Solutions",
+    },
+    {
+        url: "#how-it-works",
+        label: "How it works",
+    },
+    {
+        url: "#other-features",
+        label: "Other features",
+    },
+    {
+        url: "/book-a-demo/",
+        label: "Book a Demo",
+    },
+];
+
+const navlist = [
+    {
+        url: "#solutions",
+        label: "Solutions",
+    },
+    {
+        url: "#how-it-works",
+        label: "How it works",
+    },
+    {
+        url: "#other-features",
+        label: "Other features",
+    },
+];
+
+const faqs = [
+    {
+        value: "item-1",
+        label: "What is Centro Protrak?",
+        description: "Centro Protrak is a project management and monitoring system specifically designed for Philippine government agencies and local government units (LGUs). It helps manage infrastructure projects, streamline compliance, and monitor real-time progress, making project oversight more efficient and transparent."
+    },
+    {
+        value: "item-2",
+        label: "How is it different?",
+        description: "Unlike generic project management tools, Centro Protrak is purpose-built for government projects. It incorporates local compliance standards, contractor registration, financial tracking, project suspension/resumption workflows, making it uniquely suited for the needs of LGUs and government agencies in the Philippines."
+    },
+    {
+        value: "item-3",
+        label: "Is it compliant?",
+        description: "Yes, Centro Protrak is fully aligned with Philippine government procurement and regulatory standards. It automates key compliance requirements, including PCAB licensing for contractors, fiscal year tracking, and required permits and licenses for government projects."
+    },
+    {
+        value: "item-4",
+        label: "Supported project stages?",
+        description: "Centro Protrak supports every stage of a government project, from initial contractor registration, project creation, and document submission to monitoring, suspension, work resumption, variation orders, billing, and final acceptance. Each stage is designed to ensure transparency, accountability, and efficiency."
+    }
+];
+---
+
+<Layout title='Centro | Public'>
+    <Navbar navlinks={navlinks} />
+    <main>
+        <HeroSection 
+            title="Centro Protrak: Powering Government Projects"
+            image={{ src: heroimg, alt: "public sector hero image" }}
+        >
+            <p slot="subtitle" class="text-subheader opacity-animation" data-delay="0.4">
+                Purpose-built for Philippine agencies and LGUs, 
+                <span class="text-primary-blue font-bold">Centro Protrak</span> 
+                streamlines oversight, ensures compliance, and boosts efficiency.
+            </p>
+            <div 
+                slot="gradient-bg" 
+                class="w-full h-full rounded-t-2xl md:rounded-t-4xl 2xl:rounded-t-[64px] public-hero-gradient" 
+            />
+        </HeroSection>
+        <HomeSolutions />
+        <HomeHowItWorks />
+        <HomeOtherFeatures />
+        <FaqSection accordionList={faqs} />
+    </main>
+    <Footer navlist={navlist} />
+</Layout>

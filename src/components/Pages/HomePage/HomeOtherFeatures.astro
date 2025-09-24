@@ -1,0 +1,80 @@
+---
+import Section from "@layouts/Section.astro";
+import Image from "astro/components/Image.astro";
+import { Icon } from "astro-icon/components";
+import user_controll from "@images/user-controll.svg";
+import flexible_data from "@images/flexible-data.svg";
+import audit_ready from "@images/audit-ready.svg";
+
+const data = [
+    {
+        tagline: "User Control",
+        icon: "mdi:account-cog-outline",
+        title: "Permission Management",
+        description: "Customize roles and permissions so data is only visible to the right stakeholders—from engineers to agency heads.",
+        image: user_controll,
+    },
+    {
+        tagline: "Flexible Data",
+        icon: "mdi:library-shelves",
+        title: "Library System",
+        description: "Manage both centralized and local libraries to balance standardized data with agency-specific needs.",
+        image: flexible_data,
+    },
+    {
+        tagline: "Audit Ready",
+        icon: "mdi:file-chart-outline",
+        title: "Exportable Reports",
+        description: "Generate standardized reports on spending, slippage, and progress—ready for audits and compliance.",
+        image: audit_ready,
+    },
+];
+---
+
+<Section
+    sectionId="other-features"
+    icon="mdi:shield-check"
+    tagline="Unified Oversight"
+    title="Flexible Management"
+    subtitle="Drive Accountability."
+>
+    <div 
+        slot="content"
+        class="flex flex-col gap-4 md:gap-10 relative container-wrapper-xl"    
+    >
+        {data.map((data, index) => (
+            <div 
+                class="opacity-animation grid gap-4 md:grid-cols-2 md:gap-0 md:items-center relative md:sticky before:absolute before:top-0 before:left-1/2 before:-translate-x-1/2 before:w-1/2 before:bg-emerald-200 before:h-[10px] before:rounded-b-full"
+                class:list={{
+                    "bg-primary-dark text-primary-light rounded-4xl overflow-hidden md:top-[80px]": index + 1 === 1,
+                    "bg-secondary-yellow text-primary-dark rounded-4xl overflow-hidden md:top-[100px]": index + 1 === 2,
+                    "bg-primary-blue text-primary-light rounded-4xl overflow-hidden md:top-[120px]": index + 1 === 3,
+                }}
+            >
+                <Image 
+                    src={data.image}
+                    alt={`Image for ${data.title}`}
+                    class="aspect-square w-full"
+                />
+                <div class="space-y-4 pt-4 p-8 md:p-12">
+                    <div class="space-y-2">
+                        <span class="flex gap-2 items-center">
+                            <Icon 
+                                name={data.icon} 
+                                class="text-xl"
+                                class:list={{
+                                    "text-primary-blue": index + 1 === 2,
+                                    "text-primary-yellow": index + 1 !== 2, 
+                                }} 
+                            />
+                            <p class="text-sm md:text-base"> {data.tagline} </p>
+                        </span>
+                        <h3 class="text-2xl md:text-4xl font-bold"> {data.title} </h3>
+                    </div>
+                    <p class="text-sm md:text-base"> {data.description} </p>
+                </div>
+            </div>
+        ))}
+        <div class="hidden md:block h-[200px]" aria-hidden="true" data-role="spacer" />
+    </div>
+</Section>

@@ -1,0 +1,73 @@
+---
+import Section from "@/layouts/Section.astro";
+import { Icon } from "astro-icon/components";
+
+const items = [
+    {
+        icon: "mdi:swap-horizontal",
+        title: "Variation Orders",
+        description: "Request and track changes to project scope, quantities, budgets, or timelines.",
+    },
+    {
+        icon: "mdi:timer-sync-outline",
+        title: "Time Extensions",
+        description: "Submit and monitor extension requests with detailed justifications.",
+    },
+    {
+        icon: "mdi:pause-circle-outline",
+        title: "Suspension Requests",
+        description: "Easily submit project suspensions with a streamlined approval workflow.",
+    },
+    {
+        icon: "mdi:bell-alert-outline",
+        title: "Compliance Alerts",
+        description: "Receive automated reminders for expiring permits, licenses, and certifications.",
+    },
+    {
+        icon: "mdi:person-convert",
+        title: "Resource Tracking",
+        description: "Manage equipment usage and manpower allocation efficiently.",
+    },
+    {
+        icon: "mdi:calendar-text-outline",
+        title: "Catch-Up Plans",
+        description: "Generate plans to recover delayed projects and stay on schedule.",
+    },
+    {
+        icon: "mdi:document-sign",
+        title: "Compliance Reports",
+        description: "Automate creation of standardized government-required documentation.",
+    },
+    {
+        icon: "mdi:report-timeline",
+        title: "Export Reports",
+        description: "Generate detailed project and financial reports in PDF or Excel.",
+    },
+];
+
+const translateYLg = [2, 3, 6, 7];
+
+---
+
+<Section
+    sectionId="productivity-features"
+    icon="mdi:chart-line"
+    tagline="Boost Efficiency"
+    title="Work Smarter, Finish Faster"
+    subtitle="Optimize timelines, resources, and workflows for maximum results."
+>
+    <div slot="content" class="container-wrapper-xl grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {items.map((data, index) => (
+            <article 
+                class="opacity-animation space-y-4 rounded-4xl ring hover:ring-secondary-yellow px-4 py-8 bg-primary-dark text-primary-light"
+                class:list={{
+                    "lg:translate-y-8": translateYLg.includes(index + 1),
+                }}
+            >
+                <Icon name={data.icon} class="text-3xl text-secondary-yellow"/>
+                <h3 class="font-semibold text-xl"> {data.title} </h3>
+                <p> {data.description} </p>
+            </article>
+        ))}
+    </div>
+</Section>

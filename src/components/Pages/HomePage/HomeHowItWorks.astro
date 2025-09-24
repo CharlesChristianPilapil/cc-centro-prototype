@@ -1,0 +1,83 @@
+---
+import Section from "@layouts/Section.astro";
+import how_it_works from "@images/how-it-works.svg";
+import Image from "astro/components/Image.astro";
+import { Icon } from "astro-icon/components";
+
+const data = [
+    {
+        icon: "mdi:view-dashboard",
+        title: "Custom Dashboards",
+        description: "Tailored views designed for every type of user.",
+    },
+    {
+        icon: "mdi:cash-multiple",
+        title: "Budget Tracking",
+        description: "Monitor spending and detect slippage in real time.",
+    },
+    {
+        icon: "mdi:cog-outline",
+        title: "Workflow Automation",
+        description: "Streamline approvals with built-in government processes.",
+    },
+    {
+        icon: "mdi:file-document-outline",
+        title: "Document Management",
+        description: "Archive and secure records with compliance in mind.",
+    },
+]
+---
+
+<Section
+    icon="mdi:database-eye-outline"
+    tagline="Smart Compliance"
+    title="Governance Made Clear"
+    subtitle="Know what’s happening."
+    sectionId="how-it-works"
+    className="home-how-it-works"
+>
+    <div 
+        slot="content" 
+        class="container-wrapper-lg grid sm:grid-cols-2 gap-4 lg:grid-cols-[1fr_1.35fr_1fr]"
+    >
+        <Image 
+            src={how_it_works}
+            alt="How it works section image"
+            class="opacity-animation rounded-4xl sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 h-full object-cover"
+        />
+        {data.map((data, index) => (
+            <div 
+                class="opacity-animation rounded-4xl border border-primary-dark/20 shadow drop-shadow-2xl px-4 py-8 space-y-4 bg-primary-light blue-mode:text-primary-dark"
+                class:list={{
+                    "lg:col-start-1 lg:row-start-1": index === 0,
+                }}
+            >
+                <Icon name={data.icon} class="text-3xl text-primary-blue" />
+                <h3 class="font-semibold text-lg md:text-xl lg:text-2xl"> {data.title} </h3>
+                <p class="text-sm sm:text-base"> {data.description} </p>
+            </div>
+        ))}
+    </div>
+</Section>
+
+<script>
+    const section = document.querySelector(".home-how-it-works");
+    const html = document.documentElement;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    html.setAttribute("data-theme", "blue");
+                } else {
+                    html.setAttribute("data-theme", "");
+                }
+            });
+        },
+        { threshold: 0.2 }
+    );
+
+    if (section) {
+        observer.observe(section);
+    }
+</script>

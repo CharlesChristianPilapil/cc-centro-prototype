@@ -1,0 +1,168 @@
+---
+import Image from "astro/components/Image.astro";
+import logo from "@images/centro-logo.jpg";
+import { Icon } from "astro-icon/components";
+
+const url = Astro.url;
+const pathName = url.pathname;
+
+interface Props {
+    navlinks: {
+        url: string;
+        label: string;
+    }[];
+}
+
+const { navlinks } = Astro.props;
+---
+<nav class="sticky w-full top-0 z-10 backdrop-blur-md bg-primary-light/50 blue-mode:bg-primary-blue/50 transition-colors duration-300 nav-bar">
+    <div class="py-4 container-wrapper flex justify-between items-center md:grid md:grid-cols-3">
+        <a href="/" class="w-fit flex items-center gap-2 scroll-to-top"> 
+            <Image 
+                src={logo}
+                alt={"Philcentro Technologies Inc. Logo"}
+                class="h-12 w-12 rounded-full bg-black"
+            />
+            <p class="text-4xl font-mohave font-semibold -mb-2 hidden md:block">
+                Centro
+            </p>
+        </a>
+        <div class="hidden md:grid grid-cols-2 rounded-full border border-primary-dark/50 blue-mode:border-primary-light p-1 relative overflow-hidden font-semibold text-lg max-w-[236px] justify-self-center">
+            <a 
+                href="/" 
+                class="px-6 py-1 scroll-to-top"
+                class:list={{
+                    "bg-primary-blue text-primary-light blue-mode:bg-primary-light blue-mode:text-primary-blue rounded-full": pathName === "/",
+                    "opacity-75": pathName !== "/",
+                }}
+            >
+                Public
+            </a>
+            <a 
+                href="/private" 
+                class={`px-6 py-1 scroll-to-top`}
+                class:list={{
+                    "bg-secondary-yellow text-primary-dark rounded-full": pathName === "/private/",
+                    "opacity-75": pathName !== "/private/",
+                }}
+            >
+                Private
+            </a>
+        </div>
+        <button id="toggle-menu" class="md:hidden cursor-pointer hover:text-primary-blue blue-mode:hover:text-secondary-yellow">
+            <Icon name="mdi:menu" class="text-4xl open" />
+            <Icon name="mdi:close" class="text-4xl close" />
+        </button>
+        <a 
+            href="/book-a-demo" 
+            class="hidden md:block text-primary-light justify-self-end py-2 px-4 bg-primary-blue blue-mode:bg-primary-light blue-mode:text-primary-blue rounded-full transition-colors duration-300 scroll-to-top">
+            Book a Demo
+        </a>
+    </div>
+</nav>
+<aside id="mobile-menu" class="hidden fixed top-0 left-0 w-screen h-screen pt-20 bg-primary-blue z-5">
+    <ul class="container-wrapper-xl text-3xl sm:text-4xl space-y-5 py-10">
+        {navlinks.map((item) => (
+            <li> 
+                <a 
+                    href={item.url}
+                    class="text-primary-light w-fit"
+                    class:list={{
+                        "nav-link": item.url.includes("#"),
+                        "text-secondary-yellow italic pointer-events-none": item.url === pathName,
+                        "hover:text-secondary-yellow": item.url !== pathName,
+                    }}
+                >
+                    {item.label}
+                </a>
+            </li>
+        ))}
+    </ul>
+</aside>
+
+<script>
+    import gsap from "gsap";
+
+    const button = document.getElementById("toggle-menu");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    const navlinks = document.querySelectorAll(".nav-link");
+    const nav = document.querySelector(".nav-bar");
+
+    const closeAnimation = () => {
+        nav?.classList.remove("active");
+        gsap.to(mobileMenu, {
+            y: "-100%",
+            duration: 0.5,
+            onComplete: () => {
+                mobileMenu?.classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+        });
+    }
+
+    button?.addEventListener("click", () => {
+        if (mobileMenu?.classList.contains("hidden")) {
+            mobileMenu?.classList.remove("hidden");
+
+            document.body.style.overflow = "hidden";
+            nav?.classList.add("active");
+
+            gsap.fromTo(mobileMenu,
+                { y: "-100%" },
+                { y: 0, duration: 0.5 },
+            );
+        } else {
+            closeAnimation();
+        }
+    });
+
+    navlinks.forEach((el) => {
+        el.addEventListener("click", () => {
+            closeAnimation();
+        });
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) {
+            gsap.set(mobileMenu, { clearProps: "all" });
+            document.body.style.overflow = "";
+            mobileMenu?.classList.add("hidden");
+            nav?.classList.remove("active");
+        }
+    });
+</script>
+
+<style>
+    .nav-bar.active {
+        background-color: var(--color-primary-blue);
+    }
+
+    .nav-bar.active button {
+        color: var(--color-primary-light);
+    }
+
+    .nav-bar.active button:hover {
+        color: var(--color-secondary-yellow);
+    }
+
+    .nav-bar.active a {
+        pointer-events: none;
+    }
+
+    .nav-bar button .close {
+        display: none;
+    }
+    
+    .nav-bar button .open {
+        display: block;
+    }
+
+    .nav-bar.active button .close {
+        display: block;
+    }
+
+    .nav-bar.active button .open {
+        display: none;
+    }
+</style>

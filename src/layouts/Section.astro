@@ -1,0 +1,29 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+    title: string;
+    subtitle: string;
+    tagline?: string;
+    icon?: string;
+    sectionId?: string;
+    className?: string;
+}
+
+const { title, subtitle, tagline, icon, sectionId, className } = Astro.props;
+
+---
+<section class="py-8 md:py-14 lg:py-20" class:list={className} id={sectionId || ""}>
+    <div class="header-wrapper mb-10 lg:mb-16">
+        <p slot="tagline" class="flex gap-2 items-center leading-none text-sm font-bold text-primary-dark/80 blue-mode:text-primary-light/80 opacity-animation">
+            <Icon 
+                name={icon || "mdi:chart-donut-variant"} 
+                class="text-2xl text-primary-blue blue-mode:text-secondary-yellow"
+            />
+            {tagline || "Revolutionize Projects"}
+        </p>
+        <h2 class="text-header opacity-animation">{title}</h2>
+        <p class="text-subheader opacity-animation">{subtitle}</p>
+    </div>
+    <slot name="content" />
+</section>

@@ -1,0 +1,91 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Navbar from "@components/Navbar.astro";
+import HeroSection from "@components/HeroSection.astro";
+import heroimg from "@assets/images/private-hero.svg";
+import Footer from "@/components/Footer.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import PrivateSolutions from "@/components/Pages/PrivatePage/PrivateSolutions.astro";
+import PrivateProductivityFeatures from "@/components/Pages/PrivatePage/PrivateProductivityFeatures.astro";
+
+const navlinks = [
+    {
+        url: "/",
+        label: "Public",
+    },
+    {
+        url: "/private/",
+        label: "Private",
+    },
+    {
+        url: "#solutions",
+        label: "Solutions",
+    },
+    {
+        url: "#productivity-features",
+        label: "Productivity features",
+    },
+    {
+        url: "/book-a-demo/",
+        label: "Book a Demo",
+    },
+];
+
+const navlist = [
+    {
+        url: "#solutions",
+        label: "Solutions",
+    },
+    {
+        url: "#productivity-features",
+        label: "Productivity features",
+    },
+];
+
+const faqs = [
+    {
+        value: "item-1",
+        label: "What is Centro and how does it help developers?",
+        description: "Centro is a comprehensive project management and monitoring platform designed for private developers and contractors engaged in government projects. It streamlines compliance, automates billing and payment tracking, and provides real-time project updates to improve efficiency, transparency, and communication with government agencies."
+    },
+    {
+        value: "item-2",
+        label: "How does Centro handle compliance management?",
+        description: "Centro simplifies compliance by allowing you to manage all permits, licenses, certifications, and contractor requirements in one place.You’ll receive automated reminders for renewals, ensuring your compliance documents are always up to date and preventing project delays."
+    },
+    {
+        value: "item-3",
+        label: "Can Centro track billing and payments?",
+        description: "Yes! Centro offers centralized billing and payment tracking, so you always know the status of your invoices. From submission to payment release, you’ll receive real-time notifications and can track each stage of the billing process, making cash flow management easier."
+    },
+    {
+        value: "item-4",
+        label: "Does Centro support project adjustments?",
+        description: "Yes, Centro Protrak includes features for managing variation orders and time extensions. You can submit and track requests for project scope changes, additional time, or extra work orders, all within a structured approval workflow, ensuring clear communication with government agencies."
+    }
+];
+---
+
+<Layout title="Centro | Private">
+    <Navbar navlinks={navlinks} />
+    <main>
+        <HeroSection
+            title="Centro for Contractors: Streamlined Projects"
+            image={{ src: heroimg, alt: "private sector hero image" }}
+        >
+            <p slot="subtitle" class="text-subheader opacity-animation" data-delay="0.4">
+                Transform Your 
+                <span class="text-primary-yellow font-bold">Project Management</span>: 
+                Achieve Effortless Compliance, <span class="text-nowrap">Real-Time</span> Tracking, and Guaranteed Efficiency
+            </p>
+            <div 
+                slot="gradient-bg" 
+                class="w-full h-full rounded-t-2xl md:rounded-t-4xl 2xl:rounded-t-[64px] private-hero-gradient" 
+            />
+        </HeroSection>
+        <PrivateSolutions />
+        <PrivateProductivityFeatures />
+        <FaqSection accordionList={faqs} />
+    </main>
+    <Footer navlist={navlist}/>
+</Layout>

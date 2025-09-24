@@ -1,0 +1,62 @@
+---
+import TextAreaField from "../TextAreaField";
+import TextField from "../TextField";
+import { Button } from "../ui/button";
+---
+<form class="space-y-5">
+    <div class="grid grid-cols-2 gap-4">
+        <TextField 
+            label="First name" 
+            name="first_name"
+            placeholder="First Name" 
+            required 
+        />
+        <TextField 
+            label="Last name" 
+            name="last_name"
+            placeholder="Last Name" 
+            required 
+        />
+    </div>
+    <TextField 
+        label="Designation" 
+        name="designation"
+        placeholder="Job Position" 
+        required 
+    />
+    <TextField 
+        label="Company/Organization Name" 
+        name="organization"
+        placeholder="Company name" 
+        required 
+    />
+    <TextField 
+        label="Email Address" 
+        name="email"
+        placeholder="juandelacruz@gmail.com" 
+        required 
+    />
+    <TextField 
+        label="Telephone Number" 
+        name="tel_number"
+        placeholder="(01) 0101 0101"  
+    />
+    <TextField 
+        label="Mobile Number" 
+        name="mobile_number"
+        placeholder="+01 010 101 0101"  
+        required
+    />
+    <div class="space-y-1">
+        <TextAreaField 
+            label="Comment/Question" 
+            name="message"
+            placeholder="Feel free to leave any comments or questions here."
+            className="resize-none min-h-[100px]"  
+        />
+        <p class="text-xs">Your thoughts matter! Use this space to share any questions or feedback you may have.</p>
+    </div>
+    <Button type="button" className="w-full h-12 cursor-pointer">
+        Submit
+    </Button>
+</form>
